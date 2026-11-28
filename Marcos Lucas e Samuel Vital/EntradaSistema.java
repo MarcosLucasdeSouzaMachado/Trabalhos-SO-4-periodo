@@ -2,11 +2,13 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class EntradaSistema {
-    public List<Processo> processos;
+    public int[] disponiveis;
     public List<Recurso> recursos;
+    public List<Processo> processos;
 
-    public EntradaSistema() {
-        this.processos = new ArrayList<>();
+    public EntradaSistema(int quantidadeRecursos) {
+        this.disponiveis = new int[quantidadeRecursos];
         this.recursos = new ArrayList<>();
+        this.processos = new ArrayList<>();
     }
 }

@@ -1,0 +1,48 @@
+public class GerenciarRecursos {
+
+    public boolean estaEmEstadoSeguro(EntradaSistema entrada) {
+        int quantidadeProcessos = entrada.processos.size();
+        int quantidadeRecursos = entrada.disponiveis.length;
+
+        int[] trabalho = entrada.disponiveis.clone();
+        boolean[] finalizado = new boolean[quantidadeProcessos];
+
+        int processosFinalizados = 0;
+
+        while (processosFinalizados < quantidadeProcessos) {
+            boolean encontrou = false;
+
+            for (int i = 0; i < quantidadeProcessos; i++) {
+                if (finalizado[i]) {
+                    continue;
+                }
+
+                boolean podeExecutar = true;
+                Processo processo = entrada.processos.get(i);
+
+                for (int j = 0; j < quantidadeRecursos; j++) {
+                    if (processo.necessidades[j] > trabalho[j]) {
+                        podeExecutar = false;
+                        break;
+                    }
+                }
+
+                if (podeExecutar) {
+                    for (int j = 0; j < quantidadeRecursos; j++) {
+                        trabalho[j] += processo.alocados[j];
+                    }
+
+                    finalizado[i] = true;
+                    processosFinalizados++;
+                    encontrou = true;
+                }
+            }
+
+            if (!encontrou) {
+                return false;
+            }
+        }
+
+        return true;
+    }
+}
