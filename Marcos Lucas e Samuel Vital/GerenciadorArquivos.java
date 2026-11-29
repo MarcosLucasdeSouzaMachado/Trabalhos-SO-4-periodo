@@ -4,25 +4,25 @@ import java.io.File;
 import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
-import java.util.ArrayList;
-import java.util.List;
 
 public class GerenciadorArquivos {
 
-    public static Entrada lerArquivo(File arquivo) throws IOException {
-        try (BufferedReader reader =
+    public static Entrada lerArquivo(File arquivo)
+            throws IOException {
+
+        try (BufferedReader leitor =
                      new BufferedReader(
                              new FileReader(arquivo))) {
 
-            String primeiraLinha = reader.readLine();
+            String linhaCabecalho = leitor.readLine();
 
-            if (primeiraLinha == null) {
+            if (linhaCabecalho == null) {
                 throw new IOException(
                         "Arquivo vazio: " + arquivo.getName());
             }
 
             String[] cabecalho =
-                    primeiraLinha.trim().split("\\s+");
+                    linhaCabecalho.trim().split("\\s+");
 
             if (cabecalho.length != 2) {
                 throw new IOException(
@@ -36,25 +36,21 @@ public class GerenciadorArquivos {
             int quantidadeRecursos =
                     Integer.parseInt(cabecalho[1]);
 
-            if (quantidadeProcessos < 1
-                    || quantidadeProcessos > 1024
-                    || quantidadeRecursos < 1
-                    || quantidadeRecursos > 1024) {
-                throw new IOException(
-                        "Quantidade de processos ou recursos inválida.");
-            }
-
             Entrada entrada =
                     new Entrada(
                             quantidadeProcessos,
                             quantidadeRecursos);
 
-            for (int i = 0; i < quantidadeProcessos; i++) {
-                String linhaAlocados = reader.readLine();
-                String linhaRequisitados = reader.readLine();
+            for (int i = 0;
+                 i < quantidadeProcessos;
+                 i++) {
+
+                String linhaAlocados = leitor.readLine();
+                String linhaRequisitados = leitor.readLine();
 
                 if (linhaAlocados == null
                         || linhaRequisitados == null) {
+
                     throw new IOException(
                             "Entrada incompleta em "
                                     + arquivo.getName());
@@ -69,18 +65,13 @@ public class GerenciadorArquivos {
         }
     }
 
-    public static void escreverArquivo(
-            File arquivo,
-            ListasComponentes componentes) throws IOException {
+    public static void criarArquivoResultado(
+            File arquivo) throws IOException {
 
-        try (BufferedWriter writer =
+        try (BufferedWriter escritor =
                      new BufferedWriter(
                              new FileWriter(arquivo))) {
-
-            for (String componente : componentes.formatados) {
-                writer.write(componente);
-                writer.newLine();
-            }
+            // Arquivo criado em branco.
         }
     }
 }

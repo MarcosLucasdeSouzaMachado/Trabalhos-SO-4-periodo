@@ -7,12 +7,12 @@ public class Recurso {
         this.nome = "R" + numero;
     }
 
-    public String getNome() {
-        return nome;
-    }
-
     public int getNumero() {
         return numero;
+    }
+
+    public String getNome() {
+        return nome;
     }
 
     @Override

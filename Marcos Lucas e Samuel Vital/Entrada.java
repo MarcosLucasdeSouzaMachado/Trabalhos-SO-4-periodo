@@ -4,10 +4,16 @@ import java.util.List;
 public class Entrada {
     private final int quantidadeProcessos;
     private final int quantidadeRecursos;
-    private final List<Processo> processos = new ArrayList<>();
-    private final List<Recurso> recursos = new ArrayList<>();
+    private final List<Processo> processos =
+            new ArrayList<>();
 
-    public Entrada(int quantidadeProcessos, int quantidadeRecursos) {
+    private final List<Recurso> recursos =
+            new ArrayList<>();
+
+    public Entrada(
+            int quantidadeProcessos,
+            int quantidadeRecursos) {
+
         this.quantidadeProcessos = quantidadeProcessos;
         this.quantidadeRecursos = quantidadeRecursos;
 
@@ -16,12 +22,19 @@ public class Entrada {
         }
     }
 
-    public Processo adicionarProcesso(String linhaAlocados,
-                                      String linhaRequisitados) {
-        String[] alocados = linhaAlocados.trim().split("\\s+");
-        String[] requisitados = linhaRequisitados.trim().split("\\s+");
+    public Processo adicionarProcesso(
+            String linhaAlocados,
+            String linhaRequisitados) {
 
-        int numero = Integer.parseInt(alocados[0].substring(1));
+        String[] alocados =
+                linhaAlocados.trim().split("\\s+");
+
+        String[] requisitados =
+                linhaRequisitados.trim().split("\\s+");
+
+        int numero =
+                Integer.parseInt(alocados[0].substring(1));
+
         Processo processo = new Processo(numero);
 
         for (int i = 1; i < alocados.length; i++) {
