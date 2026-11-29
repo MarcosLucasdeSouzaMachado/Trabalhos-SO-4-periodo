@@ -1,9 +1,22 @@
 public class Recurso {
-    public int id;
-    public int quantidade;
+    private final int numero;
+    private final String nome;
 
-    public Recurso(int id, int quantidade) {
-        this.id = id;
-        this.quantidade = quantidade;
+    public Recurso(int numero) {
+        this.numero = numero;
+        this.nome = "R" + numero;
+    }
+
+    public String getNome() {
+        return nome;
+    }
+
+    public int getNumero() {
+        return numero;
+    }
+
+    @Override
+    public String toString() {
+        return nome;
     }
 }

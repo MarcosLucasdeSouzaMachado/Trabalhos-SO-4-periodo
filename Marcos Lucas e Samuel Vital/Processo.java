@@ -1,20 +1,38 @@
+import java.util.LinkedHashSet;
+import java.util.Set;
+
 public class Processo {
-    public int id;
-    public int[] alocados;
-    public int[] solicitados;
+    private final int numero;
+    private final String nome;
+    private final Set<String> recursosAlocados = new LinkedHashSet<>();
+    private final Set<String> recursosRequisitados = new LinkedHashSet<>();
 
-    public Processo(int id, int quantidadeRecursos) {
-    this.id = id;
-    this.alocados = new int[quantidadeRecursos];
-    this.necessidades = new int[quantidadeRecursos];
-}
-
-public boolean terminou() {
-    for (int necessidade : necessidades) {
-        if (necessidade > 0) {
-            return false;
-        }
+    public Processo(int numero) {
+        this.numero = numero;
+        this.nome = "P" + numero;
     }
-    return true;
+
+    public String getNome() {
+        return nome;
+    }
+
+    public int getNumero() {
+        return numero;
+    }
+
+    public void alocar(String recurso) {
+        recursosAlocados.add(recurso);
+    }
+
+    public void requisitar(String recurso) {
+        recursosRequisitados.add(recurso);
+    }
+
+    public Set<String> getRecursosAlocados() {
+        return recursosAlocados;
+    }
+
+    public Set<String> getRecursosRequisitados() {
+        return recursosRequisitados;
+    }
 }
-}   
