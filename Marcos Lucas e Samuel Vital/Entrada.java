@@ -2,40 +2,30 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Entrada {
-    private final int quantidadeProcessos;
-    private final int quantidadeRecursos;
-    private final List<Processo> processos =
-            new ArrayList<>();
+    public int quantidadeProcessos;
+    public int quantidadeRecursos;
+    public List<Processo> processos;
+    public List<Recurso> recursos;
 
-    private final List<Recurso> recursos =
-            new ArrayList<>();
-
-    public Entrada(
-            int quantidadeProcessos,
-            int quantidadeRecursos) {
-
+    public Entrada(int quantidadeProcessos,int quantidadeRecursos) {
         this.quantidadeProcessos = quantidadeProcessos;
         this.quantidadeRecursos = quantidadeRecursos;
-
-        for (int i = 1; i <= quantidadeRecursos; i++) {
+        processos = new ArrayList<>();
+        recursos = new ArrayList<>();
+        /*for (int i = 1; i <= quantidadeRecursos; i++) {
             recursos.add(new Recurso(i));
-        }
+        }*/
     }
 
-    public Processo adicionarProcesso(
-            String linhaAlocados,
-            String linhaRequisitados) {
+    public Processo adicionarProcesso(String linhaAlocados, String linhaRequisitados) {
 
-        String[] alocados =
-                linhaAlocados.trim().split("\\s+");
+        String[] alocados = linhaAlocados.trim().split("\\s+");
 
-        String[] requisitados =
-                linhaRequisitados.trim().split("\\s+");
+        String[] requisitados = linhaRequisitados.trim().split("\\s+");
 
-        int numero =
-                Integer.parseInt(alocados[0].substring(1));
+        String nome_proc = alocados[0];
 
-        Processo processo = new Processo(numero);
+        Processo processo = new Processo(nome_proc);
 
         for (int i = 1; i < alocados.length; i++) {
             processo.alocar(alocados[i]);
@@ -49,19 +39,4 @@ public class Entrada {
         return processo;
     }
 
-    public int getQuantidadeProcessos() {
-        return quantidadeProcessos;
-    }
-
-    public int getQuantidadeRecursos() {
-        return quantidadeRecursos;
-    }
-
-    public List<Processo> getProcessos() {
-        return processos;
-    }
-
-    public List<Recurso> getRecursos() {
-        return recursos;
-    }
 }
