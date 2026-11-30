@@ -1,20 +1,26 @@
-import java.util.LinkedHashSet;
-import java.util.Set;
+import java.util.ArrayList;
+import java.util.List;
 
 public class Processo {
-    public String nome;
-    public Set<String> recursosAlocados = new LinkedHashSet<>();
-    public Set<String> recursosRequisitados = new LinkedHashSet<>();
+    private String id;
 
-    public Processo(String nome) {
-        this.nome = nome;
+    private List<Recurso> recursosAlocados;
+    private List<Recurso> recursosSolicitados;
+
+    public Processo(String id) {
+        this.id = id;
+        this.recursosAlocados = new ArrayList<>();
+        this.recursosSolicitados = new ArrayList<>();
     }
-
-    public void alocar(String recurso) {
+    public String getID() {
+        return id;
+    }
+    public void adicionarRecursoAlocado(Recurso recurso) {
         recursosAlocados.add(recurso);
     }
-
-    public void requisitar(String recurso) {
-        recursosRequisitados.add(recurso);
+    public void adicionarRecursoSolicitado(Recurso recurso) {
+        recursosSolicitados.add(recurso);
     }
 }
+
+//AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA

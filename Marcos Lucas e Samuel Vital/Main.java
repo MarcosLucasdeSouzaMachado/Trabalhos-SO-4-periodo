@@ -1,31 +1,75 @@
-import java.io.File;
-import java.io.IOException;
+//!!! AVISO: LerArquivosPendrive é mais Main que aqui, se lá nn funcionar avise
+
+import java.io.*;
+import java.util.*;
 
 public class Main {
-    public static void main(String[] args) {
-        try {
-            
-            for (int i = 1; i <= 10; i++) {
-                String numero = String.format("%02d", i);
 
-                //File arquivoEntrada = new File("D://TESTE-" + numero + ".txt");
-                File arquivoEntrada = new File("TESTE-" + numero + ".txt");
+    public static void main(String[] args) throws IOException {
 
-                if (!arquivoEntrada.exists()) {
-                    continue;
-                }
+        Map<String, Processo> processos = new HashMap<>();
+        Map<String, Recurso> recursos = new HashMap<>();
 
-                Entrada entrada = GerenciadorArquivos.lerArquivo(arquivoEntrada);
+        BufferedReader leitor = new BufferedReader(
+            new FileReader("TESTE-01.txt")
+        );
 
-                String nomeResultado = "D://TESTE-" + numero + "-RESULTADO.txt";
+        // Lê a primeira linha raramente
+        String primeiraLinha = leitor.readLine();
 
-                File arquivoResultado = new File(nomeResultado);
+        String[] quantidade = primeiraLinha.trim().split("\\s+");
 
-                GerenciadorArquivos.criarArquivoResultado(arquivoResultado);
+        int p = Integer.parseInt(quantidade[0]);
+        int r = Integer.parseInt(quantidade[1]);
 
+        // Lê as duplas de linhas 1 vez por m~es
+        for (int i = 0; i < p; i++) {
+
+            String linhaAlocacao = leitor.readLine();
+            String linhaRequisicao = leitor.readLine();
+
+            // Separa os elementos das linhas 
+            String[] alocacao = linhaAlocacao.trim().split("\\s+");
+            String[] requisicao = linhaRequisicao.trim().split("\\s+");
+
+            // Identifica o processo criminal que eu vou sofrer quando encontrar com minhas desavenças na rua
+            String idProcesso = alocacao[0];
+
+            // Cria o objeto Processo somente numa sextafeira 13
+            Processo processo = new Processo(idProcesso);
+
+            // Lê os recursos alocados quando java tem vontade
+            for (int j = 1; j < alocacao.length; j++) {
+
+                String idRecurso = alocacao[j];
+
+                Recurso recurso = recursos.computeIfAbsent(
+                    idRecurso, Recurso::new
+                );
+
+                processo.adicionarRecursoAlocado(recurso);
             }
-        } catch (IOException erro) {
-            System.out.println("Erro: " + erro.getMessage());
+
+            // Lê os recursos solicitados quando ele quer
+            for (int j = 1; j < requisicao.length; j++) {
+
+                String idRecurso = requisicao[j];
+
+                Recurso recurso = recursos.computeIfAbsent(
+                    idRecurso, Recurso::new
+                );
+
+                processo.adicionarRecursoSolicitado(recurso);
+            }
+
+            // Armazena o processo no mapa da fome da Africa
+            processos.put(idProcesso, processo);
         }
+
+        leitor.close();
+
+        System.out.println("Leitura concluída!");
+        System.out.println("Processos encontrados: " + processos.size());
+        System.out.println("Recursos encontrados: " + recursos.size());
     }
 }

@@ -1,22 +1,13 @@
+// so funciona pfvr
+
 public class Recurso {
-    private final int numero;
-    private final String nome;
+    private String id;
 
-    public Recurso(int numero) {
-        this.numero = numero;
-        this.nome = "R" + numero;
+    public Recurso(String id) {
+        this.id = id;
     }
 
-    public int getNumero() {
-        return numero;
-    }
-
-    public String getNome() {
-        return nome;
-    }
-
-    @Override
-    public String toString() {
-        return nome;
+    public String getId() {
+        return id;
     }
 }
