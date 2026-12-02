@@ -21,6 +21,10 @@ public class Processo {
     public void adicionarRecursoSolicitado(Recurso recurso) {
         recursosSolicitados.add(recurso);
     }
+    @Override
+    public String toString() {
+        return id + "| Alocados: " + recursosAlocados + "| Solicitados: " + recursosSolicitados;
+    }
 }
 
 //AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
