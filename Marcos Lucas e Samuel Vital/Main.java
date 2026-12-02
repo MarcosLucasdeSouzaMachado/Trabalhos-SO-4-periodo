@@ -1,61 +1,142 @@
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
-import java.io.FileReader;
-import java.io.FileWriter;
 import java.io.IOException;
-import java.util.Map;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.HashMap;
+import java.util.Map;
 
 public class Main {
-    public static void main(String[] args) throws IOException {
+
+    private static final String DIRETORIO = "D:/";
+    private static final String PREFIXO = "TESTE-";
+    private static final String EXTENSAO = ".txt";
+
+    public static void main(String[] args) {
+        for (int i = 1; i <= 10; i++) {
+            String numero =
+                    (i < 10 ? "0" : "") + i;
+
+            Path entrada =
+                    Paths.get(DIRETORIO + PREFIXO + numero + EXTENSAO);
+
+            Path saida =
+                    Paths.get(DIRETORIO + PREFIXO + numero + "-RESULTADO.txt");
+
+            processarArquivo(entrada, saida);
+        }
+    }
+
+    private static void processarArquivo(
+            Path entrada,
+            Path saida) {
+
         Map<String, Processo> processos = new HashMap<>();
         Map<String, Recurso> recursos = new HashMap<>();
 
         try (BufferedReader leitor =
-                     new BufferedReader(new FileReader("TESTE-01.txt"));
+                     Files.newBufferedReader(
+                             entrada,
+                             StandardCharsets.UTF_8);
+
              BufferedWriter escritor =
-                     new BufferedWriter(new FileWriter("TESTE-01-RESULTADO.txt"))) {
+                     Files.newBufferedWriter(
+                             saida,
+                             StandardCharsets.UTF_8)) {
 
             String primeiraLinha = leitor.readLine();
+
             if (primeiraLinha == null) {
-                throw new IOException("O arquivo está vazio");
+                throw new IOException("O arquivo está vazio.");
             }
 
-            String[] quantidade = primeiraLinha.trim().split("\\s+");
-            int p = Integer.parseInt(quantidade[0]);
+            String[] dadosQuantidade =
+                    primeiraLinha.trim().split("\\s+");
 
-            for (int i = 0; i < p; i++) {
+            int quantidadeProcessos =
+                    Integer.parseInt(dadosQuantidade[0]);
+
+            for (int i = 0; i < quantidadeProcessos; i++) {
                 String linhaAlocacao = leitor.readLine();
-                String linhaRequisicao = leitor.readLine();
+                String linhaSolicitacao = leitor.readLine();
 
-                if (linhaAlocacao == null || linhaRequisicao == null) {
-                    throw new IOException("Arquivo incompleto");
+                if (linhaAlocacao == null
+                        || linhaSolicitacao == null) {
+
+                    throw new IOException(
+                            "Arquivo incompleto: "
+                                    + entrada);
                 }
 
-                String[] alocacao = linhaAlocacao.trim().split("\\s+");
-                String[] requisicao = linhaRequisicao.trim().split("\\s+");
+                ProcessamentoResultado resultado =
+                        processarProcesso(
+                                linhaAlocacao,
+                                linhaSolicitacao,
+                                processos,
+                                recursos);
 
-                String idProcesso = alocacao[0];
-                Processo processo = new Processo(idProcesso);
-
-                for (int j = 1; j < alocacao.length; j++) {
-                    Recurso recurso = recursos.computeIfAbsent(
-                            alocacao[j], Recurso::new);
-                    processo.adicionarRecursoAlocado(recurso);
-                }
-
-                for (int j = 1; j < requisicao.length; j++) {
-                    Recurso recurso = recursos.computeIfAbsent(
-                            requisicao[j], Recurso::new);
-                    processo.adicionarRecursoSolicitado(recurso);
-                }
-
-                processos.put(idProcesso, processo);
-                escritor.write(processo.toString());
+                escritor.write(resultado.processo().toString());
                 escritor.newLine();
+
+                resultado.registrarRecursosSolicitados();
             }
+
+            System.out.println(
+                    "Arquivo criado: " + saida);
+
+        } catch (IOException | NumberFormatException erro) {
+            System.out.println(
+                    "Erro ao processar "
+                            + entrada
+                            + ": "
+                            + erro.getMessage());
+        }
+    }
+
+    private static ProcessamentoResultado processarProcesso(
+            String linhaAlocacao,
+            String linhaSolicitacao,
+            Map<String, Processo> processos,
+            Map<String, Recurso> recursos) {
+
+        String[] alocados =
+                linhaAlocacao.trim().split("\\s+");
+
+        String[] solicitados =
+                linhaSolicitacao.trim().split("\\s+");
+
+        String idProcesso = alocados[0];
+
+        Processo processo =
+                processos.computeIfAbsent(
+                        idProcesso,
+                        Processo::new);
+
+        for (int i = 1; i < alocados.length; i++) {
+            Recurso recurso =
+                    recursos.computeIfAbsent(
+                            alocados[i],
+                            Recurso::new);
+
+            processo.adicionarRecursoAlocado(recurso);
         }
 
-        System.out.println("Arquivo TESTE-01-RESULTADO.txt criado.");
+        for (int i = 1; i < solicitados.length; i++) {
+            Recurso recurso =
+                    recursos.computeIfAbsent(
+                            solicitados[i],
+                            Recurso::new);
+
+            processo.adicionarRecursoSolicitado(recurso);
+        }
+
+        return new ProcessamentoResultado(processo);
+    }
+
+    private record ProcessamentoResultado(Processo processo) {
+        void registrarRecursosSolicitados() {
+        }
     }
 }

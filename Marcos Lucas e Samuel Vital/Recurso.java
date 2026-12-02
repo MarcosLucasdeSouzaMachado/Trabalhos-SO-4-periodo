@@ -1,7 +1,5 @@
-// so funciona pfvr
-
 public class Recurso {
-    private String id;
+    private final String id;
 
     public Recurso(String id) {
         this.id = id;
@@ -10,6 +8,7 @@ public class Recurso {
     public String getId() {
         return id;
     }
+
     @Override
     public String toString() {
         return id;
