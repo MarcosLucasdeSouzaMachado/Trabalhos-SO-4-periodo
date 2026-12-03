@@ -5,8 +5,8 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
-import java.util.HashMap;
 import java.util.Map;
+import java.util.TreeMap;
 
 public class Main {
 
@@ -33,8 +33,8 @@ public class Main {
             Path entrada,
             Path saida) {
 
-        Map<String, Processo> processos = new HashMap<>();
-        Map<String, Recurso> recursos = new HashMap<>();
+        Map<String, Processo> processos = new TreeMap<>();
+        Map<String, Recurso> recursos = new TreeMap<>();
 
         try (BufferedReader leitor =
                      Files.newBufferedReader(
